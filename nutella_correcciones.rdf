@@ -1,0 +1,856 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="http://www.pizza.com/ontologies/pizza.owl#"
+     xml:base="http://www.pizza.com/ontologies/pizza.owl"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+     xmlns:dc="http://purl.org/dc/elements/1.1/"
+     xmlns:swrl="http://www.w3.org/2003/11/swrl#"
+     xmlns:pizza="http://www.pizza.com/ontologies/pizza.owl#"
+     xmlns:swrla="http://swrl.stanford.edu/ontologies/3.3/swrla.owl#"
+     xmlns:swrlb="http://www.w3.org/2003/11/swrlb#">
+
+    <owl:Ontology rdf:about="http://www.pizza.com/ontologies/pizza.owl">
+        <rdfs:label xml:lang="es">Ontologia de Pizzas - Tutorial Protege 5</rdfs:label>
+        <rdfs:label xml:lang="en">Pizza Ontology - Protege 5 Tutorial</rdfs:label>
+        <dc:creator>Juan David Garcia</dc:creator>
+        <dc:contributor>Basada en el tutorial de Michael DeBellis (Protege 5, Edition 3.2, 2021)</dc:contributor>
+        <owl:versionInfo>1.0.0</owl:versionInfo>
+        <dc:date>2026-06-17</dc:date>
+        <rdfs:comment xml:lang="es">Ontologia de dominio sobre pizzas desarrollada como parte del tutorial practico de Protege 5 (DeBellis, 2021). URI principal: http://www.pizza.com/ontologies/pizza.owl. Autor: Juan David Garcia. Version 1.0.0. Incluye clases principales Pizza, PizzaBase, PizzaTopping, Spiciness; pizzas nombradas MargheritaPizza, AmericanaPizza, AmericanaHotPizza, SohoPizza; pizzas definidas CheesyPizza, VegetarianPizza, SpicyPizza, InterestingPizza, HighCaloriePizza, LowCaloriePizza; jerarquia de toppings CheeseTopping, MeatTopping, SeafoodTopping, VegetableTopping y nueva SweetTopping; object properties hasBase, hasTopping, hasIngredient, hasSpiciness, isSpicierThan, isMilderThan, hasSpicinessPreference y nuevas hasSweetBase, hasSweetTopping, hasSweetnessLevel; data properties hasCaloricContent, hasDiscount, numberOfPizzasPurchased y nueva hasSugarContent; individuos de pizzas, niveles de picor, niveles de dulzura y clientes; reglas SWRL HotDiscountRule y LessSpicyDiscountRule. Pizza de autor NutellaDelightPizza: pizza dulce italiana sobre base rellena de Nutella (NutellaFilledBase), cubierta con Nutella, fresas, platano, marshmallows y almendras. Usa propiedades exclusivas hasSweetBase, hasSweetTopping, hasSweetnessLevel y hasSugarContent. Individuo NutellaDelightPizza1 con hasCaloricContent=980, hasSugarContent=45g, hasSweetnessLevel=SweetnessHigh.</rdfs:comment>
+    </owl:Ontology>
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/dc/elements/1.1/creator"/>
+    <owl:AnnotationProperty rdf:about="http://purl.org/dc/elements/1.1/contributor"/>
+    <owl:AnnotationProperty rdf:about="http://purl.org/dc/elements/1.1/date"/>
+    <owl:AnnotationProperty rdf:about="http://swrl.stanford.edu/ontologies/3.3/swrla.owl#isRuleEnabled"/>
+
+
+    <!-- Annotation properties -->
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Object Properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    <!-- hasBase -->
+    <owl:ObjectProperty rdf:about="http://www.pizza.com/ontologies/pizza.owl#hasBase">
+        <rdfs:subPropertyOf rdf:resource="http://www.pizza.com/ontologies/pizza.owl#hasIngredient"/>
+        <owl:inverseOf rdf:resource="http://www.pizza.com/ontologies/pizza.owl#isBaseOf"/>
+        <rdfs:domain rdf:resource="http://www.pizza.com/ontologies/pizza.owl#Pizza"/>
+        <rdfs:range rdf:resource="http://www.pizza.com/ontologies/pizza.owl#PizzaBase"/>
+    </owl:ObjectProperty>
+
+    <!-- hasIngredient -->
+    <owl:ObjectProperty rdf:about="http://www.pizza.com/ontologies/pizza.owl#hasIngredient">
+        <owl:inverseOf rdf:resource="http://www.pizza.com/ontologies/pizza.owl#isToppingOf"/>
+    </owl:ObjectProperty>
+
+    <!-- hasSpiciness -->
+    <owl:ObjectProperty rdf:about="http://www.pizza.com/ontologies/pizza.owl#hasSpiciness">
+        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topObjectProperty"/>
+        <rdfs:domain rdf:resource="http://www.pizza.com/ontologies/pizza.owl#Spiciness"/>
+    </owl:ObjectProperty>
+
+    <!-- hasSpicinessPreference -->
+    <owl:ObjectProperty rdf:about="http://www.pizza.com/ontologies/pizza.owl#hasSpicinessPreference">
+        <rdfs:domain rdf:resource="http://www.pizza.com/ontologies/pizza.owl#Customer"/>
+        <rdfs:range rdf:resource="http://www.pizza.com/ontologies/pizza.owl#Spiciness"/>
+    </owl:ObjectProperty>
+
+    <!-- hasTopping -->
+    <owl:ObjectProperty rdf:about="http://www.pizza.com/ontologies/pizza.owl#hasTopping">
+        <rdfs:subPropertyOf rdf:resource="http://www.pizza.com/ontologies/pizza.owl#hasIngredient"/>
+        <rdfs:domain rdf:resource="http://www.pizza.com/ontologies/pizza.owl#Pizza"/>
+        <rdfs:range rdf:resource="http://www.pizza.com/ontologies/pizza.owl#PizzaTopping"/>
+    </owl:ObjectProperty>
+
+    <!-- isBaseOf -->
+    <owl:ObjectProperty rdf:about="http://www.pizza.com/ontologies/pizza.owl#isBaseOf">
+        <rdfs:subPropertyOf rdf:resource="http://www.pizza.com/ontologies/pizza.owl#isIngredientOf"/>
+    </owl:ObjectProperty>
+
+    <!-- isIngredientOf -->
+    <owl:ObjectProperty rdf:about="http://www.pizza.com/ontologies/pizza.owl#isIngredientOf"/>
+
+    <!-- isMilderThan -->
+    <owl:ObjectProperty rdf:about="http://www.pizza.com/ontologies/pizza.owl#isMilderThan">
+        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topObjectProperty"/>
+        <owl:inverseOf rdf:resource="http://www.pizza.com/ontologies/pizza.owl#isSpicierThan"/>
+    </owl:ObjectProperty>
+
+    <!-- isSpicierThan -->
+    <owl:ObjectProperty rdf:about="http://www.pizza.com/ontologies/pizza.owl#isSpicierThan">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#TransitiveProperty"/>
+        <rdfs:domain rdf:resource="http://www.pizza.com/ontologies/pizza.owl#Spiciness"/>
+        <rdfs:range rdf:resource="http://www.pizza.com/ontologies/pizza.owl#Spiciness"/>
+    </owl:ObjectProperty>
+
+    <!-- isToppingOf -->
+    <owl:ObjectProperty rdf:about="http://www.pizza.com/ontologies/pizza.owl#isToppingOf">
+        <rdfs:subPropertyOf rdf:resource="http://www.pizza.com/ontologies/pizza.owl#isIngredientOf"/>
+    </owl:ObjectProperty>
+
+    <!-- *** NUEVA *** hasSweetBase: propiedad para base dulce rellena de Nutella -->
+    <owl:ObjectProperty rdf:about="http://www.pizza.com/ontologies/pizza.owl#hasSweetBase">
+        <rdfs:subPropertyOf rdf:resource="http://www.pizza.com/ontologies/pizza.owl#hasIngredient"/>
+        <rdfs:domain rdf:resource="http://www.pizza.com/ontologies/pizza.owl#NutellaDelightPizza"/>
+        <rdfs:range rdf:resource="http://www.pizza.com/ontologies/pizza.owl#NutellaFilledBase"/>
+        <rdfs:comment>Propiedad que conecta la NutellaDelightPizza con su base especial rellena de Nutella</rdfs:comment>
+        <rdfs:label>hasSweetBase</rdfs:label>
+    </owl:ObjectProperty>
+
+    <!-- *** NUEVA *** hasSweetTopping: propiedad exclusiva para toppings dulces -->
+    <owl:ObjectProperty rdf:about="http://www.pizza.com/ontologies/pizza.owl#hasSweetTopping">
+        <rdfs:subPropertyOf rdf:resource="http://www.pizza.com/ontologies/pizza.owl#hasIngredient"/>
+        <rdfs:domain rdf:resource="http://www.pizza.com/ontologies/pizza.owl#NutellaDelightPizza"/>
+        <rdfs:range rdf:resource="http://www.pizza.com/ontologies/pizza.owl#SweetTopping"/>
+        <rdfs:comment>Propiedad exclusiva para conectar pizzas dulces con sus toppings dulces</rdfs:comment>
+        <rdfs:label>hasSweetTopping</rdfs:label>
+    </owl:ObjectProperty>
+
+    <!-- *** NUEVA *** hasSweetnessLevel: nivel de dulzura, análogo a hasSpiciness -->
+    <owl:ObjectProperty rdf:about="http://www.pizza.com/ontologies/pizza.owl#hasSweetnessLevel">
+        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topObjectProperty"/>
+        <rdfs:domain rdf:resource="http://www.pizza.com/ontologies/pizza.owl#NutellaDelightPizza"/>
+        <rdfs:range rdf:resource="http://www.pizza.com/ontologies/pizza.owl#SweetnessLevel"/>
+        <rdfs:comment>Propiedad que indica el nivel de dulzura de la pizza, análoga a hasSpiciness</rdfs:comment>
+        <rdfs:label>hasSweetnessLevel</rdfs:label>
+    </owl:ObjectProperty>
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Data Properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    <!-- hasCaloricContent -->
+    <owl:DatatypeProperty rdf:about="http://www.pizza.com/ontologies/pizza.owl#hasCaloricContent">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.pizza.com/ontologies/pizza.owl#Pizza"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    </owl:DatatypeProperty>
+
+    <!-- hasDiscount -->
+    <owl:DatatypeProperty rdf:about="http://www.pizza.com/ontologies/pizza.owl#hasDiscount">
+        <rdfs:domain rdf:resource="http://www.pizza.com/ontologies/pizza.owl#Customer"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    </owl:DatatypeProperty>
+
+    <!-- numberOfPizzasPurchased -->
+    <owl:DatatypeProperty rdf:about="http://www.pizza.com/ontologies/pizza.owl#numberOfPizzasPurchased">
+        <rdfs:domain rdf:resource="http://www.pizza.com/ontologies/pizza.owl#Customer"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    </owl:DatatypeProperty>
+
+    <!-- *** NUEVA *** hasSugarContent: cantidad de azucar en gramos, exclusiva para pizzas dulces -->
+    <owl:DatatypeProperty rdf:about="http://www.pizza.com/ontologies/pizza.owl#hasSugarContent">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.pizza.com/ontologies/pizza.owl#NutellaDelightPizza"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+        <rdfs:comment>Cantidad de azucar en gramos de la pizza dulce. Analoga a hasCaloricContent pero especifica para contenido de azucar.</rdfs:comment>
+        <rdfs:label>hasSugarContent</rdfs:label>
+    </owl:DatatypeProperty>
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Classes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    <!-- AlmondTopping -->
+    <owl:Class rdf:about="http://www.pizza.com/ontologies/pizza.owl#AlmondTopping">
+        <rdfs:subClassOf rdf:resource="http://www.pizza.com/ontologies/pizza.owl#SweetTopping"/>
+        <rdfs:label>AlmondTopping</rdfs:label>
+        <rdfs:comment>Almendra triturada como topping dulce</rdfs:comment>
+    </owl:Class>
+
+    <!-- AmericanaHotPizza -->
+    <owl:Class rdf:about="http://www.pizza.com/ontologies/pizza.owl#AmericanaHotPizza">
+        <rdfs:subClassOf rdf:resource="http://www.pizza.com/ontologies/pizza.owl#NamedPizza"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.pizza.com/ontologies/pizza.owl#hasTopping"/>
+                <owl:someValuesFrom rdf:resource="http://www.pizza.com/ontologies/pizza.owl#JalapenoPepperTopping"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.pizza.com/ontologies/pizza.owl#hasTopping"/>
+                <owl:someValuesFrom rdf:resource="http://www.pizza.com/ontologies/pizza.owl#PepperoniTopping"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.pizza.com/ontologies/pizza.owl#hasTopping"/>
+                <owl:someValuesFrom rdf:resource="http://www.pizza.com/ontologies/pizza.owl#TomatoTopping"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:comment>A pizza that only has Mozzarella, Tomato, and Pepperoni toppings</rdfs:comment>
+    </owl:Class>
+
+    <!-- AmericanaPizza -->
+    <owl:Class rdf:about="http://www.pizza.com/ontologies/pizza.owl#AmericanaPizza">
+        <rdfs:subClassOf rdf:resource="http://www.pizza.com/ontologies/pizza.owl#NamedPizza"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.pizza.com/ontologies/pizza.owl#hasTopping"/>
+                <owl:someValuesFrom rdf:resource="http://www.pizza.com/ontologies/pizza.owl#PepperoniTopping"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.pizza.com/ontologies/pizza.owl#hasTopping"/>
+                <owl:someValuesFrom rdf:resource="http://www.pizza.com/ontologies/pizza.owl#TomatoTopping"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:comment>A pizza that only has Mozzarella, Tomato, and Pepperoni toppings</rdfs:comment>
+    </owl:Class>
+
+    <!-- AnchovyTopping -->
+    <owl:Class rdf:about="http://www.pizza.com/ontologies/pizza.owl#AnchovyTopping">
+        <rdfs:subClassOf rdf:resource="http://www.pizza.com/ontologies/pizza.owl#SeafoodTopping"/>
+    </owl:Class>
+
+    <!-- BananaTopping -->
+    <owl:Class rdf:about="http://www.pizza.com/ontologies/pizza.owl#BananaTopping">
+        <rdfs:subClassOf rdf:resource="http://www.pizza.com/ontologies/pizza.owl#SweetTopping"/>
+        <rdfs:label>BananaTopping</rdfs:label>
+        <rdfs:comment>Platano en rodajas como topping dulce</rdfs:comment>
+    </owl:Class>
+
+    <!-- CheeseTopping -->
+    <owl:Class rdf:about="http://www.pizza.com/ontologies/pizza.owl#CheeseTopping">
+        <rdfs:subClassOf rdf:resource="http://www.pizza.com/ontologies/pizza.owl#PizzaTopping"/>
+    </owl:Class>
+
+    <!-- CheesyPizza -->
+    <owl:Class rdf:about="http://www.pizza.com/ontologies/pizza.owl#CheesyPizza">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.pizza.com/ontologies/pizza.owl#Pizza"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.pizza.com/ontologies/pizza.owl#hasTopping"/>
+                        <owl:someValuesFrom rdf:resource="http://www.pizza.com/ontologies/pizza.owl#CheeseTopping"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+    </owl:Class>
+
+    <!-- Customer -->
+    <owl:Class rdf:about="http://www.pizza.com/ontologies/pizza.owl#Customer">
+        <rdfs:subClassOf rdf:resource="http://www.pizza.com/ontologies/pizza.owl#Person"/>
+    </owl:Class>
+
+    <!-- DeepPanPizzaBase -->
+    <owl:Class rdf:about="http://www.pizza.com/ontologies/pizza.owl#DeepPanPizzaBase">
+        <rdfs:subClassOf rdf:resource="http://www.pizza.com/ontologies/pizza.owl#PizzaBase"/>
+        <owl:disjointWith rdf:resource="http://www.pizza.com/ontologies/pizza.owl#ThinAndCrispyPizzaBase"/>
+    </owl:Class>
+
+    <!-- Employee -->
+    <owl:Class rdf:about="http://www.pizza.com/ontologies/pizza.owl#Employee">
+        <rdfs:subClassOf rdf:resource="http://www.pizza.com/ontologies/pizza.owl#Person"/>
+    </owl:Class>
+
+    <!-- GarlicTopping -->
+    <owl:Class rdf:about="http://www.pizza.com/ontologies/pizza.owl#GarlicTopping">
+        <rdfs:subClassOf rdf:resource="http://www.pizza.com/ontologies/pizza.owl#VegetableTopping"/>
+    </owl:Class>
+
+    <!-- GreenPepperTopping -->
+    <owl:Class rdf:about="http://www.pizza.com/ontologies/pizza.owl#GreenPepperTopping">
+        <rdfs:subClassOf rdf:resource="http://www.pizza.com/ontologies/pizza.owl#VegetableTopping"/>
+    </owl:Class>
+
+    <!-- HamTopping -->
+    <owl:Class rdf:about="http://www.pizza.com/ontologies/pizza.owl#HamTopping">
+        <rdfs:subClassOf rdf:resource="http://www.pizza.com/ontologies/pizza.owl#MeatTopping"/>
+    </owl:Class>
+
+    <!-- HighCaloriePizza -->
+    <owl:Class rdf:about="http://www.pizza.com/ontologies/pizza.owl#HighCaloriePizza">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.pizza.com/ontologies/pizza.owl#Pizza"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.pizza.com/ontologies/pizza.owl#hasCaloricContent"/>
+                        <owl:someValuesFrom>
+                            <rdfs:Datatype>
+                                <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+                                <owl:withRestrictions rdf:parseType="Collection">
+                                    <rdf:Description>
+                                        <xsd:minInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">400</xsd:minInclusive>
+                                    </rdf:Description>
+                                </owl:withRestrictions>
+                            </rdfs:Datatype>
+                        </owl:someValuesFrom>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+    </owl:Class>
+
+    <!-- InterestingPizza -->
+    <owl:Class rdf:about="http://www.pizza.com/ontologies/pizza.owl#InterestingPizza">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.pizza.com/ontologies/pizza.owl#Pizza"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.pizza.com/ontologies/pizza.owl#hasTopping"/>
+                        <owl:minQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">3</owl:minQualifiedCardinality>
+                        <owl:onClass rdf:resource="http://www.pizza.com/ontologies/pizza.owl#PizzaTopping"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+    </owl:Class>
+
+    <!-- JalapenoPepperTopping -->
+    <owl:Class rdf:about="http://www.pizza.com/ontologies/pizza.owl#JalapenoPepperTopping">
+        <rdfs:subClassOf rdf:resource="http://www.pizza.com/ontologies/pizza.owl#VegetableTopping"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.pizza.com/ontologies/pizza.owl#hasSpiciness"/>
+                <owl:hasValue rdf:resource="http://www.pizza.com/ontologies/pizza.owl#Hot"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+
+    <!-- LowCaloriePizza -->
+    <owl:Class rdf:about="http://www.pizza.com/ontologies/pizza.owl#LowCaloriePizza">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.pizza.com/ontologies/pizza.owl#Pizza"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.pizza.com/ontologies/pizza.owl#hasCaloricContent"/>
+                        <owl:someValuesFrom>
+                            <rdfs:Datatype>
+                                <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+                                <owl:withRestrictions rdf:parseType="Collection">
+                                    <rdf:Description>
+                                        <xsd:maxExclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">400</xsd:maxExclusive>
+                                    </rdf:Description>
+                                </owl:withRestrictions>
+                            </rdfs:Datatype>
+                        </owl:someValuesFrom>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+    </owl:Class>
+
+    <!-- MargheritaPizza -->
+    <owl:Class rdf:about="http://www.pizza.com/ontologies/pizza.owl#MargheritaPizza">
+        <rdfs:subClassOf rdf:resource="http://www.pizza.com/ontologies/pizza.owl#NamedPizza"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.pizza.com/ontologies/pizza.owl#hasTopping"/>
+                <owl:someValuesFrom rdf:resource="http://www.pizza.com/ontologies/pizza.owl#TomatoTopping"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.pizza.com/ontologies/pizza.owl#hasTopping"/>
+                <owl:allValuesFrom>
+                    <owl:Class>
+                        <owl:unionOf rdf:parseType="Collection">
+                            <rdf:Description rdf:about="http://www.pizza.com/ontologies/pizza.owl#MozzarellaTopping"/>
+                            <rdf:Description rdf:about="http://www.pizza.com/ontologies/pizza.owl#TomatoTopping"/>
+                        </owl:unionOf>
+                    </owl:Class>
+                </owl:allValuesFrom>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:comment>A pizza that only has Mozzarella and Tomato toppings</rdfs:comment>
+    </owl:Class>
+
+    <!-- MarshmallowTopping -->
+    <owl:Class rdf:about="http://www.pizza.com/ontologies/pizza.owl#MarshmallowTopping">
+        <rdfs:subClassOf rdf:resource="http://www.pizza.com/ontologies/pizza.owl#SweetTopping"/>
+        <rdfs:label>MarshmallowTopping</rdfs:label>
+        <rdfs:comment>Marshmallows tostados como topping dulce</rdfs:comment>
+    </owl:Class>
+
+    <!-- MeatTopping -->
+    <owl:Class rdf:about="http://www.pizza.com/ontologies/pizza.owl#MeatTopping">
+        <rdfs:subClassOf rdf:resource="http://www.pizza.com/ontologies/pizza.owl#PizzaTopping"/>
+    </owl:Class>
+
+    <!-- MozzarellaTopping -->
+    <owl:Class rdf:about="http://www.pizza.com/ontologies/pizza.owl#MozzarellaTopping">
+        <rdfs:subClassOf rdf:resource="http://www.pizza.com/ontologies/pizza.owl#CheeseTopping"/>
+    </owl:Class>
+
+    <!-- MushroomTopping -->
+    <owl:Class rdf:about="http://www.pizza.com/ontologies/pizza.owl#MushroomTopping">
+        <rdfs:subClassOf rdf:resource="http://www.pizza.com/ontologies/pizza.owl#VegetableTopping"/>
+    </owl:Class>
+
+    <!-- NamedPizza -->
+    <owl:Class rdf:about="http://www.pizza.com/ontologies/pizza.owl#NamedPizza">
+        <rdfs:subClassOf rdf:resource="http://www.pizza.com/ontologies/pizza.owl#Pizza"/>
+    </owl:Class>
+
+    <!-- *** NUEVA *** NutellaFilledBase: base especial rellena de Nutella -->
+    <owl:Class rdf:about="http://www.pizza.com/ontologies/pizza.owl#NutellaFilledBase">
+        <rdfs:subClassOf rdf:resource="http://www.pizza.com/ontologies/pizza.owl#PizzaBase"/>
+        <owl:disjointWith rdf:resource="http://www.pizza.com/ontologies/pizza.owl#DeepPanPizzaBase"/>
+        <owl:disjointWith rdf:resource="http://www.pizza.com/ontologies/pizza.owl#ThinAndCrispyPizzaBase"/>
+        <rdfs:comment>Base de pizza especial rellena de Nutella, exclusiva para la NutellaDelightPizza</rdfs:comment>
+        <rdfs:label>NutellaFilledBase</rdfs:label>
+    </owl:Class>
+
+    <!-- NutellaDelightPizza -->
+    <owl:Class rdf:about="http://www.pizza.com/ontologies/pizza.owl#NutellaDelightPizza">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.pizza.com/ontologies/pizza.owl#NamedPizza"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.pizza.com/ontologies/pizza.owl#hasSweetBase"/>
+                        <owl:someValuesFrom rdf:resource="http://www.pizza.com/ontologies/pizza.owl#NutellaFilledBase"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.pizza.com/ontologies/pizza.owl#hasSweetTopping"/>
+                        <owl:someValuesFrom rdf:resource="http://www.pizza.com/ontologies/pizza.owl#AlmondTopping"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.pizza.com/ontologies/pizza.owl#hasSweetTopping"/>
+                        <owl:someValuesFrom rdf:resource="http://www.pizza.com/ontologies/pizza.owl#BananaTopping"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.pizza.com/ontologies/pizza.owl#hasSweetTopping"/>
+                        <owl:someValuesFrom rdf:resource="http://www.pizza.com/ontologies/pizza.owl#MarshmallowTopping"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.pizza.com/ontologies/pizza.owl#hasSweetTopping"/>
+                        <owl:someValuesFrom rdf:resource="http://www.pizza.com/ontologies/pizza.owl#NutellaTopping"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.pizza.com/ontologies/pizza.owl#hasSweetTopping"/>
+                        <owl:someValuesFrom rdf:resource="http://www.pizza.com/ontologies/pizza.owl#StrawberryTopping"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.pizza.com/ontologies/pizza.owl#hasSweetTopping"/>
+                        <owl:allValuesFrom>
+                            <owl:Class>
+                                <owl:unionOf rdf:parseType="Collection">
+                                    <rdf:Description rdf:about="http://www.pizza.com/ontologies/pizza.owl#AlmondTopping"/>
+                                    <rdf:Description rdf:about="http://www.pizza.com/ontologies/pizza.owl#BananaTopping"/>
+                                    <rdf:Description rdf:about="http://www.pizza.com/ontologies/pizza.owl#MarshmallowTopping"/>
+                                    <rdf:Description rdf:about="http://www.pizza.com/ontologies/pizza.owl#NutellaTopping"/>
+                                    <rdf:Description rdf:about="http://www.pizza.com/ontologies/pizza.owl#StrawberryTopping"/>
+                                </owl:unionOf>
+                            </owl:Class>
+                        </owl:allValuesFrom>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:comment>Una pizza dulce italiana sobre masa rellena de Nutella, cubierta con Nutella cremosa, fresas frescas, platano en rodajas y marshmallows tostados, espolvoreada con almendras trituradas.</rdfs:comment>
+        <rdfs:label>NutellaDelightPizza</rdfs:label>
+    </owl:Class>
+
+    <!-- NutellaTopping -->
+    <owl:Class rdf:about="http://www.pizza.com/ontologies/pizza.owl#NutellaTopping">
+        <rdfs:subClassOf rdf:resource="http://www.pizza.com/ontologies/pizza.owl#SweetTopping"/>
+        <rdfs:label>NutellaTopping</rdfs:label>
+        <rdfs:comment>Nutella cremosa como topping dulce principal</rdfs:comment>
+    </owl:Class>
+
+    <!-- OliveTopping -->
+    <owl:Class rdf:about="http://www.pizza.com/ontologies/pizza.owl#OliveTopping">
+        <rdfs:subClassOf rdf:resource="http://www.pizza.com/ontologies/pizza.owl#VegetableTopping"/>
+    </owl:Class>
+
+    <!-- OnionTopping -->
+    <owl:Class rdf:about="http://www.pizza.com/ontologies/pizza.owl#OnionTopping">
+        <rdfs:subClassOf rdf:resource="http://www.pizza.com/ontologies/pizza.owl#VegetableTopping"/>
+    </owl:Class>
+
+    <!-- ParmesanTopping -->
+    <owl:Class rdf:about="http://www.pizza.com/ontologies/pizza.owl#ParmesanTopping">
+        <rdfs:subClassOf rdf:resource="http://www.pizza.com/ontologies/pizza.owl#CheeseTopping"/>
+    </owl:Class>
+
+    <!-- PepperoniTopping -->
+    <owl:Class rdf:about="http://www.pizza.com/ontologies/pizza.owl#PepperoniTopping">
+        <rdfs:subClassOf rdf:resource="http://www.pizza.com/ontologies/pizza.owl#MeatTopping"/>
+    </owl:Class>
+
+    <!-- Person -->
+    <owl:Class rdf:about="http://www.pizza.com/ontologies/pizza.owl#Person"/>
+
+    <!-- Pizza -->
+    <owl:Class rdf:about="http://www.pizza.com/ontologies/pizza.owl#Pizza">
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.pizza.com/ontologies/pizza.owl#hasBase"/>
+                <owl:someValuesFrom rdf:resource="http://www.pizza.com/ontologies/pizza.owl#PizzaBase"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.pizza.com/ontologies/pizza.owl#hasCaloricContent"/>
+                <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+
+    <!-- PizzaBase -->
+    <owl:Class rdf:about="http://www.pizza.com/ontologies/pizza.owl#PizzaBase"/>
+
+    <!-- PizzaTopping -->
+    <owl:Class rdf:about="http://www.pizza.com/ontologies/pizza.owl#PizzaTopping"/>
+
+    <!-- PrawnTopping -->
+    <owl:Class rdf:about="http://www.pizza.com/ontologies/pizza.owl#PrawnTopping">
+        <rdfs:subClassOf rdf:resource="http://www.pizza.com/ontologies/pizza.owl#SeafoodTopping"/>
+    </owl:Class>
+
+    <!-- RedPepperTopping -->
+    <owl:Class rdf:about="http://www.pizza.com/ontologies/pizza.owl#RedPepperTopping">
+        <rdfs:subClassOf rdf:resource="http://www.pizza.com/ontologies/pizza.owl#VegetableTopping"/>
+    </owl:Class>
+
+    <!-- SalamiTopping -->
+    <owl:Class rdf:about="http://www.pizza.com/ontologies/pizza.owl#SalamiTopping">
+        <rdfs:subClassOf rdf:resource="http://www.pizza.com/ontologies/pizza.owl#MeatTopping"/>
+    </owl:Class>
+
+    <!-- SeafoodTopping -->
+    <owl:Class rdf:about="http://www.pizza.com/ontologies/pizza.owl#SeafoodTopping">
+        <rdfs:subClassOf rdf:resource="http://www.pizza.com/ontologies/pizza.owl#PizzaTopping"/>
+    </owl:Class>
+
+    <!-- SohoPizza -->
+    <owl:Class rdf:about="http://www.pizza.com/ontologies/pizza.owl#SohoPizza">
+        <rdfs:subClassOf rdf:resource="http://www.pizza.com/ontologies/pizza.owl#NamedPizza"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.pizza.com/ontologies/pizza.owl#hasTopping"/>
+                <owl:someValuesFrom rdf:resource="http://www.pizza.com/ontologies/pizza.owl#OliveTopping"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.pizza.com/ontologies/pizza.owl#hasTopping"/>
+                <owl:someValuesFrom rdf:resource="http://www.pizza.com/ontologies/pizza.owl#ParmesanTopping"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.pizza.com/ontologies/pizza.owl#hasTopping"/>
+                <owl:someValuesFrom rdf:resource="http://www.pizza.com/ontologies/pizza.owl#TomatoTopping"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.pizza.com/ontologies/pizza.owl#hasTopping"/>
+                <owl:allValuesFrom>
+                    <owl:Class>
+                        <owl:unionOf rdf:parseType="Collection">
+                            <rdf:Description rdf:about="http://www.pizza.com/ontologies/pizza.owl#MozzarellaTopping"/>
+                            <rdf:Description rdf:about="http://www.pizza.com/ontologies/pizza.owl#OliveTopping"/>
+                            <rdf:Description rdf:about="http://www.pizza.com/ontologies/pizza.owl#ParmesanTopping"/>
+                            <rdf:Description rdf:about="http://www.pizza.com/ontologies/pizza.owl#TomatoTopping"/>
+                        </owl:unionOf>
+                    </owl:Class>
+                </owl:allValuesFrom>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:comment>A pizza that only has Mozzarella and Tomato toppings</rdfs:comment>
+    </owl:Class>
+
+    <!-- Spiciness -->
+    <owl:Class rdf:about="http://www.pizza.com/ontologies/pizza.owl#Spiciness">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:oneOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.pizza.com/ontologies/pizza.owl#Hot"/>
+                    <rdf:Description rdf:about="http://www.pizza.com/ontologies/pizza.owl#Medium"/>
+                    <rdf:Description rdf:about="http://www.pizza.com/ontologies/pizza.owl#Mild"/>
+                </owl:oneOf>
+            </owl:Class>
+        </owl:equivalentClass>
+    </owl:Class>
+
+    <!-- SpicyBeefTopping -->
+    <owl:Class rdf:about="http://www.pizza.com/ontologies/pizza.owl#SpicyBeefTopping">
+        <rdfs:subClassOf rdf:resource="http://www.pizza.com/ontologies/pizza.owl#MeatTopping"/>
+    </owl:Class>
+
+    <!-- SpicyPizza -->
+    <owl:Class rdf:about="http://www.pizza.com/ontologies/pizza.owl#SpicyPizza">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.pizza.com/ontologies/pizza.owl#Pizza"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.pizza.com/ontologies/pizza.owl#hasTopping"/>
+                        <owl:someValuesFrom>
+                            <owl:Restriction>
+                                <owl:onProperty rdf:resource="http://www.pizza.com/ontologies/pizza.owl#hasSpiciness"/>
+                                <owl:hasValue rdf:resource="http://www.pizza.com/ontologies/pizza.owl#Hot"/>
+                            </owl:Restriction>
+                        </owl:someValuesFrom>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+    </owl:Class>
+
+    <!-- StrawberryTopping -->
+    <owl:Class rdf:about="http://www.pizza.com/ontologies/pizza.owl#StrawberryTopping">
+        <rdfs:subClassOf rdf:resource="http://www.pizza.com/ontologies/pizza.owl#SweetTopping"/>
+        <rdfs:label>StrawberryTopping</rdfs:label>
+        <rdfs:comment>Fresas frescas como topping dulce</rdfs:comment>
+    </owl:Class>
+
+    <!-- SweetTopping -->
+    <owl:Class rdf:about="http://www.pizza.com/ontologies/pizza.owl#SweetTopping">
+        <rdfs:subClassOf rdf:resource="http://www.pizza.com/ontologies/pizza.owl#PizzaTopping"/>
+        <rdfs:comment>Categoria de toppings dulces, exclusiva para pizzas de postre como la NutellaDelightPizza</rdfs:comment>
+        <rdfs:label>SweetTopping</rdfs:label>
+    </owl:Class>
+
+    <!-- *** NUEVA *** SweetnessLevel: clase enumerada para nivel de dulzura -->
+    <owl:Class rdf:about="http://www.pizza.com/ontologies/pizza.owl#SweetnessLevel">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:oneOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.pizza.com/ontologies/pizza.owl#Low"/>
+                    <rdf:Description rdf:about="http://www.pizza.com/ontologies/pizza.owl#SweetnessHigh"/>
+                    <rdf:Description rdf:about="http://www.pizza.com/ontologies/pizza.owl#SweetnessMedium"/>
+                </owl:oneOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:comment>Clase enumerada que representa el nivel de dulzura: Low, Medium, High. Analoga a Spiciness.</rdfs:comment>
+        <rdfs:label>SweetnessLevel</rdfs:label>
+    </owl:Class>
+
+    <!-- ThinAndCrispyPizzaBase -->
+    <owl:Class rdf:about="http://www.pizza.com/ontologies/pizza.owl#ThinAndCrispyPizzaBase">
+        <rdfs:subClassOf rdf:resource="http://www.pizza.com/ontologies/pizza.owl#PizzaBase"/>
+    </owl:Class>
+
+    <!-- TomatoTopping -->
+    <owl:Class rdf:about="http://www.pizza.com/ontologies/pizza.owl#TomatoTopping">
+        <rdfs:subClassOf rdf:resource="http://www.pizza.com/ontologies/pizza.owl#VegetableTopping"/>
+    </owl:Class>
+
+    <!-- TunaTopping -->
+    <owl:Class rdf:about="http://www.pizza.com/ontologies/pizza.owl#TunaTopping">
+        <rdfs:subClassOf rdf:resource="http://www.pizza.com/ontologies/pizza.owl#SeafoodTopping"/>
+    </owl:Class>
+
+    <!-- VegetableTopping -->
+    <owl:Class rdf:about="http://www.pizza.com/ontologies/pizza.owl#VegetableTopping">
+        <rdfs:subClassOf rdf:resource="http://www.pizza.com/ontologies/pizza.owl#PizzaTopping"/>
+    </owl:Class>
+
+    <!-- VegetarianPizza -->
+    <owl:Class rdf:about="http://www.pizza.com/ontologies/pizza.owl#VegetarianPizza">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.pizza.com/ontologies/pizza.owl#Pizza"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.pizza.com/ontologies/pizza.owl#hasTopping"/>
+                        <owl:allValuesFrom>
+                            <owl:Class>
+                                <owl:unionOf rdf:parseType="Collection">
+                                    <rdf:Description rdf:about="http://www.pizza.com/ontologies/pizza.owl#CheeseTopping"/>
+                                    <rdf:Description rdf:about="http://www.pizza.com/ontologies/pizza.owl#VegetableTopping"/>
+                                </owl:unionOf>
+                            </owl:Class>
+                        </owl:allValuesFrom>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+    </owl:Class>
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Individuals
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    <!-- AmericanaHotPizza1 -->
+    <owl:NamedIndividual rdf:about="http://www.pizza.com/ontologies/pizza.owl#AmericanaHotPizza1">
+        <rdf:type rdf:resource="http://www.pizza.com/ontologies/pizza.owl#AmericanaHotPizza"/>
+        <pizza:hasCaloricContent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">723</pizza:hasCaloricContent>
+    </owl:NamedIndividual>
+
+    <!-- AmericanaHotPizza2 -->
+    <owl:NamedIndividual rdf:about="http://www.pizza.com/ontologies/pizza.owl#AmericanaHotPizza2">
+        <rdf:type rdf:resource="http://www.pizza.com/ontologies/pizza.owl#AmericanaHotPizza"/>
+        <pizza:hasCaloricContent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">280</pizza:hasCaloricContent>
+    </owl:NamedIndividual>
+
+    <!-- AmericanaPizza1 -->
+    <owl:NamedIndividual rdf:about="http://www.pizza.com/ontologies/pizza.owl#AmericanaPizza1">
+        <rdf:type rdf:resource="http://www.pizza.com/ontologies/pizza.owl#AmericanaPizza"/>
+        <pizza:hasCaloricContent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">723</pizza:hasCaloricContent>
+    </owl:NamedIndividual>
+
+    <!-- AmericanaPizza2 -->
+    <owl:NamedIndividual rdf:about="http://www.pizza.com/ontologies/pizza.owl#AmericanaPizza2">
+        <rdf:type rdf:resource="http://www.pizza.com/ontologies/pizza.owl#AmericanaPizza"/>
+        <pizza:hasCaloricContent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">300</pizza:hasCaloricContent>
+    </owl:NamedIndividual>
+
+    <!-- Customer1 -->
+    <owl:NamedIndividual rdf:about="http://www.pizza.com/ontologies/pizza.owl#Customer1">
+        <rdf:type rdf:resource="http://www.pizza.com/ontologies/pizza.owl#Customer"/>
+        <pizza:hasSpicinessPreference rdf:resource="http://www.pizza.com/ontologies/pizza.owl#Hot"/>
+        <pizza:numberOfPizzasPurchased rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</pizza:numberOfPizzasPurchased>
+    </owl:NamedIndividual>
+
+    <!-- Customer2 -->
+    <owl:NamedIndividual rdf:about="http://www.pizza.com/ontologies/pizza.owl#Customer2">
+        <rdf:type rdf:resource="http://www.pizza.com/ontologies/pizza.owl#Customer"/>
+        <pizza:hasSpicinessPreference rdf:resource="http://www.pizza.com/ontologies/pizza.owl#Mild"/>
+        <pizza:numberOfPizzasPurchased rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</pizza:numberOfPizzasPurchased>
+    </owl:NamedIndividual>
+
+    <!-- Customer3 -->
+    <owl:NamedIndividual rdf:about="http://www.pizza.com/ontologies/pizza.owl#Customer3">
+        <rdf:type rdf:resource="http://www.pizza.com/ontologies/pizza.owl#Customer"/>
+        <pizza:hasSpicinessPreference rdf:resource="http://www.pizza.com/ontologies/pizza.owl#Hot"/>
+        <pizza:numberOfPizzasPurchased rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</pizza:numberOfPizzasPurchased>
+    </owl:NamedIndividual>
+
+    <!-- Hot -->
+    <owl:NamedIndividual rdf:about="http://www.pizza.com/ontologies/pizza.owl#Hot">
+        <rdf:type rdf:resource="http://www.pizza.com/ontologies/pizza.owl#Spiciness"/>
+        <pizza:isSpicierThan rdf:resource="http://www.pizza.com/ontologies/pizza.owl#Medium"/>
+    </owl:NamedIndividual>
+
+    <!-- Medium -->
+    <owl:NamedIndividual rdf:about="http://www.pizza.com/ontologies/pizza.owl#Medium">
+        <rdf:type rdf:resource="http://www.pizza.com/ontologies/pizza.owl#Spiciness"/>
+        <pizza:isSpicierThan rdf:resource="http://www.pizza.com/ontologies/pizza.owl#Mild"/>
+    </owl:NamedIndividual>
+
+    <!-- Mild -->
+    <owl:NamedIndividual rdf:about="http://www.pizza.com/ontologies/pizza.owl#Mild">
+        <rdf:type rdf:resource="http://www.pizza.com/ontologies/pizza.owl#Spiciness"/>
+    </owl:NamedIndividual>
+
+    <!-- *** NUEVOS *** Individuos de SweetnessLevel -->
+    <owl:NamedIndividual rdf:about="http://www.pizza.com/ontologies/pizza.owl#Low">
+        <rdf:type rdf:resource="http://www.pizza.com/ontologies/pizza.owl#SweetnessLevel"/>
+        <rdfs:label>Low</rdfs:label>
+        <rdfs:comment>Nivel de dulzura bajo</rdfs:comment>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.pizza.com/ontologies/pizza.owl#SweetnessMedium">
+        <rdf:type rdf:resource="http://www.pizza.com/ontologies/pizza.owl#SweetnessLevel"/>
+        <rdfs:label>Medium</rdfs:label>
+        <rdfs:comment>Nivel de dulzura medio</rdfs:comment>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.pizza.com/ontologies/pizza.owl#SweetnessHigh">
+        <rdf:type rdf:resource="http://www.pizza.com/ontologies/pizza.owl#SweetnessLevel"/>
+        <rdfs:label>High</rdfs:label>
+        <rdfs:comment>Nivel de dulzura alto</rdfs:comment>
+    </owl:NamedIndividual>
+
+    <!-- MargheritaPizza1 -->
+    <owl:NamedIndividual rdf:about="http://www.pizza.com/ontologies/pizza.owl#MargheritaPizza1">
+        <rdf:type rdf:resource="http://www.pizza.com/ontologies/pizza.owl#MargheritaPizza"/>
+        <pizza:hasCaloricContent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">263</pizza:hasCaloricContent>
+    </owl:NamedIndividual>
+
+    <!-- MargheritaPizza2 -->
+    <owl:NamedIndividual rdf:about="http://www.pizza.com/ontologies/pizza.owl#MargheritaPizza2">
+        <rdf:type rdf:resource="http://www.pizza.com/ontologies/pizza.owl#MargheritaPizza"/>
+        <pizza:hasCaloricContent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">263</pizza:hasCaloricContent>
+    </owl:NamedIndividual>
+
+    <!-- NutellaDelightPizza1 - individuo mejorado con nuevas propiedades -->
+    <owl:NamedIndividual rdf:about="http://www.pizza.com/ontologies/pizza.owl#NutellaDelightPizza1">
+        <rdf:type rdf:resource="http://www.pizza.com/ontologies/pizza.owl#NutellaDelightPizza"/>
+        <pizza:hasSweetnessLevel rdf:resource="http://www.pizza.com/ontologies/pizza.owl#SweetnessHigh"/>
+        <pizza:hasCaloricContent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">980</pizza:hasCaloricContent>
+        <pizza:hasSugarContent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">45</pizza:hasSugarContent>
+    </owl:NamedIndividual>
+
+    <!-- SohoPizza1 -->
+    <owl:NamedIndividual rdf:about="http://www.pizza.com/ontologies/pizza.owl#SohoPizza1">
+        <rdf:type rdf:resource="http://www.pizza.com/ontologies/pizza.owl#SohoPizza"/>
+        <pizza:hasCaloricContent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">500</pizza:hasCaloricContent>
+    </owl:NamedIndividual>
+
+    <!-- SohoPizza2 -->
+    <owl:NamedIndividual rdf:about="http://www.pizza.com/ontologies/pizza.owl#SohoPizza2">
+        <rdf:type rdf:resource="http://www.pizza.com/ontologies/pizza.owl#SohoPizza"/>
+        <pizza:hasCaloricContent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">450</pizza:hasCaloricContent>
+    </owl:NamedIndividual>
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // General axioms
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.pizza.com/ontologies/pizza.owl#AlmondTopping"/>
+            <rdf:Description rdf:about="http://www.pizza.com/ontologies/pizza.owl#BananaTopping"/>
+            <rdf:Description rdf:about="http://www.pizza.com/ontologies/pizza.owl#MarshmallowTopping"/>
+            <rdf:Description rdf:about="http://www.pizza.com/ontologies/pizza.owl#NutellaTopping"/>
+            <rdf:Description rdf:about="http://www.pizza.com/ontologies/pizza.owl#StrawberryTopping"/>
+        </owl:members>
+    </rdf:Description>
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.pizza.com/ontologies/pizza.owl#AmericanaHotPizza"/>
+            <rdf:Description rdf:about="http://www.pizza.com/ontologies/pizza.owl#AmericanaPizza"/>
+            <rdf:Description rdf:about="http://www.pizza.com/ontologies/pizza.owl#MargheritaPizza"/>
+            <rdf:Description rdf:about="http://www.pizza.com/ontologies/pizza.owl#SohoPizza"/>
+        </owl:members>
+    </rdf:Description>
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.pizza.com/ontologies/pizza.owl#CheeseTopping"/>
+            <rdf:Description rdf:about="http://www.pizza.com/ontologies/pizza.owl#MeatTopping"/>
+            <rdf:Description rdf:about="http://www.pizza.com/ontologies/pizza.owl#SeafoodTopping"/>
+            <rdf:Description rdf:about="http://www.pizza.com/ontologies/pizza.owl#VegetableTopping"/>
+        </owl:members>
+    </rdf:Description>
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.pizza.com/ontologies/pizza.owl#Pizza"/>
+            <rdf:Description rdf:about="http://www.pizza.com/ontologies/pizza.owl#PizzaBase"/>
+            <rdf:Description rdf:about="http://www.pizza.com/ontologies/pizza.owl#PizzaTopping"/>
+        </owl:members>
+    </rdf:Description>
+
+
+</rdf:RDF>
